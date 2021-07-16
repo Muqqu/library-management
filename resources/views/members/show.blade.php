@@ -69,4 +69,35 @@
             </table>
         </div>
     </section>
+
+    <section class="panel" style="margin-top: 16px;">
+        <div class="panel-header">
+            <h2>Reservation History</h2>
+            <a class="link" href="{{ route('reservations.create') }}">Reserve Book</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Reserved</th>
+                    <th>Expires</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($member->reservations as $reservation)
+                    <tr>
+                        <td><a class="link" href="{{ route('books.show', $reservation->book) }}">{{ $reservation->book->title }}</a></td>
+                        <td>{{ $reservation->reserved_at->format('M d, Y') }}</td>
+                        <td>{{ $reservation->expires_at->format('M d, Y') }}</td>
+                        <td>{{ ucfirst($reservation->display_status) }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td class="empty" colspan="4">No reservations for this member.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </section>
 @endsection

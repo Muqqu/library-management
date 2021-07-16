@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Book;
 use App\Models\Loan;
 use App\Models\Member;
+use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -121,6 +122,18 @@ class DatabaseSeeder extends Seeder
             'returned_at' => null,
             'status' => 'issued',
             'notes' => 'Current active loan.',
+        ]);
+
+        Reservation::query()->updateOrCreate([
+            'book_id' => $books['9780201633610']->id,
+            'member_id' => $members['sara@example.com']->id,
+            'reserved_at' => today()->toDateString(),
+        ], [
+            'expires_at' => today()->addDays(7)->toDateString(),
+            'fulfilled_at' => null,
+            'cancelled_at' => null,
+            'status' => 'pending',
+            'notes' => 'Waiting for pickup.',
         ]);
     }
 }

@@ -6,6 +6,7 @@
 
 @section('actions')
     <a class="btn primary" href="{{ route('loans.create') }}">Issue Book</a>
+    <a class="btn" href="{{ route('reservations.create') }}">Reserve Book</a>
     <a class="btn" href="{{ route('books.create') }}">Add Book</a>
 @endsection
 
@@ -26,6 +27,10 @@
         <div class="card">
             <div class="stat-label">Overdue</div>
             <div class="stat-value">{{ $overdueLoanCount }}</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Reservations</div>
+            <div class="stat-value">{{ $reservationCount }}</div>
         </div>
         <div class="card">
             <div class="stat-label">Available Copies</div>
@@ -75,19 +80,36 @@
 
         <div class="panel">
             <div class="panel-header">
-                <h2>Low Availability</h2>
-                <a class="link" href="{{ route('books.index') }}">Catalogue</a>
+                <h2>Recent Reservations</h2>
+                <a class="link" href="{{ route('reservations.index') }}">View all</a>
             </div>
             <div class="panel-body">
-                @forelse ($lowStockBooks as $book)
+                @forelse ($recentReservations as $reservation)
                     <p>
-                        <a class="link" href="{{ route('books.show', $book) }}">{{ $book->title }}</a><br>
-                        <span class="meta">{{ $book->available_copies }} of {{ $book->quantity }} copies available</span>
+                        <a class="link" href="{{ route('reservations.show', $reservation) }}">{{ $reservation->book->title }}</a><br>
+                        <span class="meta">{{ $reservation->member->name }} - {{ ucfirst($reservation->display_status) }}</span>
                     </p>
                 @empty
-                    <p class="empty">No low-stock books yet.</p>
+                    <p class="empty">No reservations recorded yet.</p>
                 @endforelse
             </div>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+        <div class="panel-header">
+            <h2>Low Availability</h2>
+            <a class="link" href="{{ route('books.index') }}">Catalogue</a>
+        </div>
+        <div class="panel-body">
+            @forelse ($lowStockBooks as $book)
+                <p>
+                    <a class="link" href="{{ route('books.show', $book) }}">{{ $book->title }}</a><br>
+                    <span class="meta">{{ $book->available_copies }} of {{ $book->quantity }} copies available</span>
+                </p>
+            @empty
+                <p class="empty">No low-stock books yet.</p>
+            @endforelse
         </div>
     </section>
 @endsection

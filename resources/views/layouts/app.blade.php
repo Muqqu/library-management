@@ -165,7 +165,7 @@
         }
 
         .stats {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             margin-bottom: 16px;
         }
 
@@ -372,7 +372,7 @@
             }
 
             .nav {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-template-columns: repeat(5, minmax(0, 1fr));
             }
 
             .nav a {
@@ -414,6 +414,7 @@
             <a href="{{ route('books.index') }}" @class(['active' => request()->routeIs('books.*')])>Books</a>
             <a href="{{ route('members.index') }}" @class(['active' => request()->routeIs('members.*')])>Members</a>
             <a href="{{ route('loans.index') }}" @class(['active' => request()->routeIs('loans.*')])>Loans</a>
+            <a href="{{ route('reservations.index') }}" @class(['active' => request()->routeIs('reservations.*')])>Reservations</a>
         </nav>
     </aside>
 

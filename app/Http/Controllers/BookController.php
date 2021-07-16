@@ -58,7 +58,10 @@ class BookController extends Controller
 
     public function show(Book $book): View
     {
-        $book->load(['loans' => fn ($query) => $query->with('member')->latest('issued_at')->latest()]);
+        $book->load([
+            'loans' => fn ($query) => $query->with('member')->latest('issued_at')->latest(),
+            'reservations' => fn ($query) => $query->with('member')->latest('reserved_at')->latest(),
+        ]);
 
         return view('books.show', [
             'book' => $book,

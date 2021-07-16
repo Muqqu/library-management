@@ -51,7 +51,10 @@ class MemberController extends Controller
 
     public function show(Member $member): View
     {
-        $member->load(['loans' => fn ($query) => $query->with('book')->latest('issued_at')->latest()]);
+        $member->load([
+            'loans' => fn ($query) => $query->with('book')->latest('issued_at')->latest(),
+            'reservations' => fn ($query) => $query->with('book')->latest('reserved_at')->latest(),
+        ]);
 
         return view('members.show', [
             'member' => $member,

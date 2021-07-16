@@ -32,6 +32,18 @@ class Book extends Model
         return $this->loans()->whereNull('returned_at');
     }
 
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
+    public function activeReservations(): HasMany
+    {
+        return $this->reservations()
+            ->where('status', 'pending')
+            ->whereDate('expires_at', '>=', today());
+    }
+
     protected function casts(): array
     {
         return [
